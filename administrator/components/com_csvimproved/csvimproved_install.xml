@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<mosinstall type="component">
+	<name>CSV Improved</name>
+	<creationDate>19 October 2008</creationDate>
+	<author>RolandD Cyber Produksi</author>
+	<copyright>Freeware</copyright>
+	<authorEmail>contact@csvimproved.com</authorEmail>
+	<authorUrl>http://www.csvimproved.com/</authorUrl>
+	<version>0.9</version>
+	<description>CSV Import/Export component for Joomla</description>
+	<files>
+	</files>
+	<install>
+		<queries>
+			<query>
+				CREATE TABLE IF NOT EXISTS `#__csvi_templates` (
+				  `ID` tinyint(2) NOT NULL auto_increment,
+				  `template_name` varchar(255) NOT NULL default '',
+				  `template_type` varchar(50) NOT NULL,
+				  `skip_first_line` tinyint(1) NOT NULL default '0',
+				  `use_column_headers` tinyint(1) NOT NULL default '0',
+				  `collect_debug_info` tinyint(1) NOT NULL default '0',
+				  `overwrite_existing_data` tinyint(1) NOT NULL default '1',
+				  `skip_default_value` tinyint(1) NOT NULL default '0',
+				  `show_preview` tinyint(1) NOT NULL default '0',
+				  `include_column_headers` tinyint(1) NOT NULL default '0',
+				  `text_enclosure` varchar(2) NOT NULL default '~',
+				  `field_delimiter` varchar(2) NOT NULL default '^',
+				  `export_type` varchar(10) NOT NULL default 'csv',
+				  `export_site` varchar(255) default NULL,
+				  `thumb_width` int(4) default '0',
+				  `thumb_height` int(4) default '0',
+				  `shopper_group_id` int(4) unsigned default NULL,
+				  `producturl_suffix` varchar(255) default NULL,
+				  `file_location` varchar(255) default NULL,
+				  `product_publish` varchar(1) default NULL,
+				  `max_execution_time` int(4) default NULL,
+				  `max_input_time` int(4) default NULL,
+				  `memory_limit` int(4) default NULL,
+				  `post_max_size` int(4) default NULL,
+				  `upload_max_filesize` int(4) default NULL,
+				  `export_filename` varchar(255) default NULL,
+				  `manufacturer` varchar(255) default NULL,
+				  PRIMARY KEY  (`ID`),
+				  UNIQUE KEY `name` (`template_name`)
+				) COMMENT='Import/Export Settings for CSV Improved'
+		    </query>
+			<query>
+				CREATE TABLE IF NOT EXISTS `#__csvi_configuration` (
+				  `id` int(11) NOT NULL auto_increment,
+				  `field_template_id` int(11) NOT NULL default '0',
+				  `field_name` varchar(128) NOT NULL default '',
+				  `field_column_header` varchar(128) NOT NULL default '',
+				  `field_default_value` text,
+				  `field_order` int(3) NOT NULL default '0',
+				  `published` tinyint(1) unsigned NOT NULL default '0',
+				  `checked_out` int(10) unsigned NOT NULL default '0',
+				  PRIMARY KEY  (`id`)
+				) COMMENT='Field settings for CSV Improved Ex-/Import'
+				</query>
+		</queries>
+	</install>
+
+	<installfile>install.csvimproved.php</installfile>
+	<uninstallfile>uninstall.csvimproved.php</uninstallfile>
+	
+	<administration>
+		<menu act="csvi">CSV Improved</menu>
+		<submenu>
+			<menu act="templates">Templates</menu>
+			<menu act="import">Import</menu>
+			<menu act="export">Export</menu>
+			<menu act="maintenance">Maintenance</menu>
+			<menu act="about">About</menu>
+		</submenu>
+		<files>
+			<filename>admin.csvimproved.php</filename>
+			<filename>admin.csvimproved.html.php</filename>
+			<filename>changelog.txt</filename>
+			<filename>csvimproved.class.php</filename>
+			<filename>GPL.txt</filename>
+			<filename>toolbar.csvimproved.php</filename>
+			<filename>toolbar.csvimproved.html.php</filename>
+			<filename>classes/excel/oleread.inc</filename>
+			<filename>classes/excel/reader.php</filename>
+			<filename>classes/export/csvi_class_categorydetails_export.php</filename>
+			<filename>classes/export/csvi_class_manufacturer_export.php</filename>
+			<filename>classes/export/csvi_class_multipleprices_export.php</filename>
+			<filename>classes/export/csvi_class_order_export.php</filename>
+			<filename>classes/export/csvi_class_product_export.php</filename>
+			<filename>classes/export/csvi_class_productfiles_export.php</filename>
+			<filename>classes/export/csvi_class_template_export.php</filename>
+			<filename>classes/export/csvi_class_templatefields_export.php</filename>
+			<filename>classes/import/csvi_class_categorydetails_import.php</filename>
+			<filename>classes/import/csvi_class_manufacturer_import.php</filename>
+			<filename>classes/import/csvi_class_multipleprices_import.php</filename>
+			<filename>classes/import/csvi_class_productfiles_import.php</filename>
+			<filename>classes/import/csvi_class_producttypenames_import.php</filename>
+			<filename>classes/import/csvi_class_producttypeparameters_import.php</filename>
+			<filename>classes/import/csvi_class_producttypes_import.php</filename>
+			<filename>classes/import/csvi_class_product_import.php</filename>
+			<filename>classes/import/csvi_class_template_import.php</filename>
+			<filename>classes/import/csvi_class_templatefields_import.php</filename>
+			<filename>classes/xml/csvi_class_xml.php</filename>
+			<filename>classes/xml/csvi_class_xml_beslist.php</filename>
+			<filename>classes/xml/csvi_class_xml_froogle.php</filename>
+			<filename>classes/csvi_class_category_details.php</filename>
+			<filename>classes/csvi_class_cron.php</filename>
+			<filename>classes/csvi_class_database.php</filename>
+			<filename>classes/csvi_class_export.php</filename>
+			<filename>classes/csvi_class_file.php</filename>
+			<filename>classes/csvi_class_image_converter.php</filename>
+			<filename>classes/csvi_class_import.php</filename>
+			<filename>classes/csvi_class_log.php</filename>
+			<filename>classes/csvi_class_manufacturer.php</filename>
+			<filename>classes/csvi_class_mime_type_detect.php</filename>
+			<filename>classes/csvi_class_product.php</filename>
+			<filename>classes/csvi_class_product_details.php</filename>
+			<filename>classes/csvi_class_product_discount.php</filename>
+			<filename>classes/csvi_class_product_files.php</filename>
+			<filename>classes/csvi_class_product_price.php</filename>
+			<filename>classes/csvi_class_product_type.php</filename>
+			<filename>classes/csvi_class_product_type_parameters.php</filename>
+			<filename>classes/csvi_class_rpc.php</filename>
+			<filename>classes/csvi_class_supported_fields.php</filename>
+			<filename>classes/csvi_class_template_fields.php</filename>
+			<filename>classes/csvi_class_templates.php</filename>
+			<filename>css/csvi.css</filename>
+			<filename>js/csvi.js</filename>
+			<filename>languages/csvi_english.php</filename>
+			<filename>languages/csvi_french.php</filename>
+			<filename>languages/csvi_german.php</filename>
+			<filename>languages/csvi_german_ae_ue_oe.php</filename>
+			<filename>languages/csvi_italian.php</filename>
+			<filename>languages/csvi_polish.php</filename>
+			<filename>languages/csvi_russian.php</filename>
+			<filename>languages/csvi_spanish.php</filename>
+			<filename>pages/csvi_page_about.php</filename>
+			<filename>pages/csvi_page_export.php</filename>
+			<filename>pages/csvi_page_fields.php</filename>
+			<filename>pages/csvi_page_import.php</filename>
+			<filename>pages/csvi_page_maintenance.php</filename>
+			<filename>pages/csvi_page_output.php</filename>
+			<filename>pages/csvi_page_preview.php</filename>
+			<filename>pages/csvi_page_templates.php</filename>
+		</files>
+		<images>
+			<filename>images/csvi_about_16x16.png</filename>
+			<filename>images/csvi_about_48x48.png</filename>
+			<filename>images/csvi_config_16x16.png</filename>
+			<filename>images/csvi_continue_32x32.png</filename>
+			<filename>images/csvi_export_16x16.png</filename>
+			<filename>images/csvi_export_32x32.png</filename>
+			<filename>images/csvi_export_48x48.png</filename>
+			<filename>images/csvi_fields_16x16.png</filename>
+			<filename>images/csvi_fields_32x32.png</filename>
+			<filename>images/csvi_help_48x48.png</filename>
+			<filename>images/csvi_import_16x16.png</filename>
+			<filename>images/csvi_import_32x32.png</filename>
+			<filename>images/csvi_import_48x48.png</filename>
+			<filename>images/csvi_logo_16x16.png</filename>
+			<filename>images/csvi_logo_header.png</filename>
+			<filename>images/csvi_logo_name_48x244.png</filename>
+			<filename>images/csvi_menu_16x16.png</filename>
+			<filename>images/csvi_system_16x16.png</filename>
+			<filename>images/csvi_system_48x48.png</filename>
+			<filename>images/csvi_templates_16x16.png</filename>
+			<filename>images/csvi_templates_32x32.png</filename>
+			<filename>images/csvi_templates_48x48.png</filename>
+		</images>
+	</administration>
+</mosinstall>

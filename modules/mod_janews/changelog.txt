@@ -1,0 +1,34 @@
+Changelog
+
+Legend:
+
+* -> Security Fix
+# -> Bug Fix
+$ -> Language fix or change
++ -> Addition
+^ -> Change
+- -> Removed
+! -> Note
+
+-------------------- 1.3.2 Stable Release [Jun-2008] ---------------------
+24-Jun-2008
+
+# Cannot display when the option maxchar is greater than the total character of the article.
+Reference: http://www.joomlart.com/forums/showthread.php?t=12618
+
+# SEO problem when grouping by category.
+Reference:
+http://www.joomlart.com/forums/showthread.php?t=13552
+http://www.joomlart.com/forums/showthread.php?t=13915
+http://joomlacode.org/gf/project/joomla/tracker/?action=TrackerItemEdit&tracker_id=32&tracker_item_id=11557
+
+10-Jun-2008
+
+# Fixed Smart Trim function error in JA News: <br /> tag issue (updated Helper class)	
+Reference: http://www.joomlart.com/forums/showthread.php?t=14620
+http://www.joomlart.com/forums/showthread.php?t=14771
+
+# Fixed error in JA News config : not working if ID section/category textbox has newline symbol (when you press enter)
+
+# Fixed description text for links in JA News (UTF-8 issue)
+Reference: http://www.joomlart.com/forums/showthread.php?t=14696
